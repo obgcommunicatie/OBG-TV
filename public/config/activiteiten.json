@@ -82,27 +82,10 @@
     },
     {
       "zoek": [
-        "kerst in klank"
-      ],
-      "plaatje": "assets/img/kerst-klank-verhaal.jpg",
-      "locatie": "de Nicolaaskapel",
-      "extra": [
-        "Entree: € 5,00 incl. koffie/thee, met OBG-voordeelpas € 3,00"
-      ]
-    },
-    {
-      "zoek": [
         "handwerken"
       ],
       "plaatje": "assets/img/handwerken.jpg",
       "locatie": "Atelier"
-    },
-    {
-      "zoek": [
-        "past lives"
-      ],
-      "plaatje": "assets/img/cinema-past-lives.jpg",
-      "locatie": "de Nicolaaskapel"
     },
     {
       "zoek": [
@@ -127,13 +110,6 @@
         "bingo"
       ],
       "plaatje": "assets/img/bingo.jpg",
-      "locatie": "de Brasserie"
-    },
-    {
-      "zoek": [
-        "weesgegroetjes"
-      ],
-      "plaatje": "assets/img/koor-weesgegroetjes.jpg",
       "locatie": "de Brasserie"
     },
     {
