@@ -10,11 +10,22 @@ Oude activiteiten verdwijnen vanzelf: de pagina filtert zelf op datum en tijd.
 3. GitHub Actions draait dit 3x per dag en publiceert `public/` via GitHub Pages.
 4. De tv-box opent de Pages-link in een kiosk-browser.
 
-## Eenmalig instellen (ca. 15 minuten)
-1. Maak een gratis account op github.com en een nieuwe repository (bijv. `obg-tv`). Upload alle bestanden uit deze map (ook de verborgen map `.github`).
-2. Repository → **Settings → Pages → Source: GitHub Actions**.
-3. Tabblad **Actions** → "Activiteitenscherm bijwerken" → **Run workflow**. Na ± 1 minuut staat de link onder Settings → Pages (`https://<naam>.github.io/obg-tv/`).
-4. Open de link in een gewone browser en controleer of de juiste activiteiten verschijnen. Voeg `?debug=1` toe achter de link om onderin te zien wanneer de data voor het laatst is bijgewerkt.
+## Workflow handmatig starten: tabblad Actions → links Activiteitenscherm bijwerken → Run workflow → Run workflow.
+
+
+## Later iets aanpassen
+
+# Een plaatje of activiteit toevoegen:
+
+Ga in GitHub naar public/assets/img → Add file → Upload files → sleep je plaatje erin → Commit changes.
+Ga naar public/config/activiteiten.json en klik op het potloodje (Edit this file).
+Voeg een regel toe, kopieer de vorm van de regels erboven:
+{ "zoek": ["woord uit de titel"], "plaatje": "assets/img/naam.jpg", "locatie": "de Brasserie" },
+Klik op Commit changes. Na ongeveer 1 minuut is het live, en de tv pakt het binnen 20 minuten zelf op.
+
+# Brasserie-tekst of prijzen aanpassen: zelfde werkwijze met public/config/menu.json.
+
+Let op de komma's en aanhalingstekens. Eén fout daarin kan het bestand onleesbaar maken. Staat er een rode melding of verdwijnt de slideshow, ga dan terug naar de vorige versie via het tabblad History van dat bestand.
 
 ## Op de Google TV-box
 - Installeer **Fully Kiosk Browser** (Play Store), stel de Pages-link in als start-URL, zet "Start on boot" en "Keep screen on" aan.
@@ -26,16 +37,6 @@ Oude activiteiten verdwijnen vanzelf: de pagina filtert zelf op datum en tijd.
 - `?menu=0` Brasserie-slide niet tonen
 - Combineren: `?sec=12&dagen=5&menu=0`
 
-## Een nieuwe activiteit toevoegen
-Een activiteit die op de website staat maar nog niet in `public/config/activiteiten.json`, wordt toch getoond (met plaatje en locatie van de website, of anders de beschrijving). Wil je er een eigen plaatje bij:
-1. Zet het plaatje in `public/assets/img/` (liefst jpg, max. 1400 px breed).
-2. Voeg een regel toe in `public/config/activiteiten.json`:
-   `{ "zoek": ["woord uit de titel"], "plaatje": "assets/img/naam.jpg", "locatie": "de Brasserie" }`
-   Met `"extra": ["Inschrijven bij Informatiepunt", "€ 15,00"]` komen er regels onder de tijd.
-3. Opslaan (commit) → de volgende run (of handmatig starten) publiceert het.
-
-Meldingen zoals "Brasserie de hele dag gesloten" worden geen slide maar een oranje balk onderin op de dag zelf. Pas de woorden aan onder `meldingen` in hetzelfde bestand.
-De tekst en prijzen van de Brasserie-slide staan in `public/config/menu.json`.
 
 ## Controleren / problemen oplossen
 - `python scripts/build.py --check` toont wat er op dit moment uit de kalender komt (geen installatie nodig, alleen Python 3.9+).
