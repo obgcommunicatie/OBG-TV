@@ -1,0 +1,167 @@
+{
+  "_uitleg": "Koppelt een activiteit (op naam) aan een plaatje en een vaste locatie. 'zoek' = woorden die in de titel moeten voorkomen (hoofdletters maken niet uit). Plaatjes staan in assets/img. Een activiteit die hier niet in staat, krijgt automatisch het plaatje en de locatie van de website; ontbreekt dat ook, dan wordt de beschrijving uit de kalender getoond. Optioneel: 'extra' = regels die onder de tijd/locatie worden getoond (prijs, inschrijven).",
+  "activiteiten": [
+    {
+      "zoek": [
+        "tekenen"
+      ],
+      "plaatje": "assets/img/tekenen-schilderen.jpg",
+      "locatie": "Atelier"
+    },
+    {
+      "zoek": [
+        "klaverjas"
+      ],
+      "plaatje": "assets/img/klaverjassen.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "bridge"
+      ],
+      "plaatje": "assets/img/bridge.jpg",
+      "locatie": "Atelier"
+    },
+    {
+      "zoek": [
+        "rummikub"
+      ],
+      "plaatje": "assets/img/rummikub.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "sjoelen"
+      ],
+      "plaatje": "assets/img/sjoelen.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "schaken"
+      ],
+      "plaatje": "assets/img/schaken.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "digitaal inloop"
+      ],
+      "plaatje": "assets/img/digitaal-inloopcafe.jpg",
+      "locatie": "het Atelier"
+    },
+    {
+      "zoek": [
+        "vrijmibo",
+        "vrijdagmiddagborrel"
+      ],
+      "plaatje": "assets/img/vrijmibo.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "dansavond"
+      ],
+      "plaatje": "assets/img/dansavond.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "oma s soep",
+        "omas soep"
+      ],
+      "plaatje": "assets/img/omas-soep.jpg",
+      "locatie": "Atelier"
+    },
+    {
+      "zoek": [
+        "alzheimer"
+      ],
+      "plaatje": "assets/img/alzheimer-cafe.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "kerst in klank"
+      ],
+      "plaatje": "assets/img/kerst-klank-verhaal.jpg",
+      "locatie": "de Nicolaaskapel",
+      "extra": [
+        "Entree: € 5,00 incl. koffie/thee, met OBG-voordeelpas € 3,00"
+      ]
+    },
+    {
+      "zoek": [
+        "handwerken"
+      ],
+      "plaatje": "assets/img/handwerken.jpg",
+      "locatie": "Atelier"
+    },
+    {
+      "zoek": [
+        "past lives"
+      ],
+      "plaatje": "assets/img/cinema-past-lives.jpg",
+      "locatie": "de Nicolaaskapel"
+    },
+    {
+      "zoek": [
+        "mawteni"
+      ],
+      "plaatje": "assets/img/eten-met-mawteni.jpg",
+      "locatie": "het Atelier",
+      "extra": [
+        "Inschrijven bij Informatiepunt",
+        "€ 15,00"
+      ]
+    },
+    {
+      "zoek": [
+        "repair"
+      ],
+      "plaatje": "assets/img/repair-cafe.jpg",
+      "locatie": "Atelier"
+    },
+    {
+      "zoek": [
+        "bingo"
+      ],
+      "plaatje": "assets/img/bingo.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "weesgegroetjes"
+      ],
+      "plaatje": "assets/img/koor-weesgegroetjes.jpg",
+      "locatie": "de Brasserie"
+    },
+    {
+      "zoek": [
+        "bac buffet"
+      ],
+      "plaatje": "assets/img/bac-buffet.jpg",
+      "locatie": "de Brasserie",
+      "extra": [
+        "Inschrijven bij Informatiepunt"
+      ]
+    },
+    {
+      "zoek": [
+        "biljarten"
+      ],
+      "tekst": "Komt u ook een potje mee biljarten?\nElke woensdag staat ervaren biljarter, Cas, voor u klaar om zijn kennis en vaardigheden te delen.\nMeld u nu aan bij het Informatiepunt of kom een keertje langs!"
+    }
+  ],
+  "meldingen": {
+    "_uitleg": "Kalender-items waarvan de titel een van deze woorden bevat, worden geen losse slide maar een oranje balk bovenin op de dag zelf (bijv. 'Brasserie de hele dag gesloten').",
+    "zoek": [
+      "gesloten",
+      "brasserie open tot"
+    ]
+  },
+  "verbergen": {
+    "_uitleg": "Titels met een van deze woorden worden helemaal niet getoond.",
+    "zoek": []
+  }
+}

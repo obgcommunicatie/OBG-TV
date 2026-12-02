@@ -1,0 +1,14 @@
+{
+  "_uitleg": "Tekst van de Brasserie-slide. Pas hier de prijzen of tekst aan; de slide verschijnt aan het begin van elke ronde.",
+  "intro": [
+    "Elke werkdag bent u welkom voor een avondmaaltijd bij de Brasserie.",
+    "Keuze tussen dagschotel en de weekschotel.",
+    "Vegetarisch? Informeer naar de mogelijkheden."
+  ],
+  "menu": [
+    { "naam": "Driegangenmenu", "prijs": "€ 14,00 (€ 12,00 met voordeelpas)", "toelichting": "Wordt geserveerd met de Soep van de Dag en het Toetje van de Dag" },
+    { "naam": "Tweegangenmenu", "prijs": "€ 13,00 (€ 11,00 met voordeelpas)", "toelichting": "Keuze tussen de Soep van de Dag of het Toetje van de Dag" }
+  ],
+  "reserveren": "Wij vinden het fijn als u reserveert in de Brasserie of via 024-3279238",
+  "ontbijt": "Geniet elk weekend van een ontbijt tussen 10:00 en 11:30 voor € 5,00"
+}

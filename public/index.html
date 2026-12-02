@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBG activiteiten</title>
+<style>
+  @font-face { font-family: "OBG Carlito"; font-weight: 700; src: url("assets/fonts/Carlito-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "OBG Carlito"; font-weight: 400; src: url("assets/fonts/Carlito-Regular.ttf") format("truetype"); }
+  :root {
+    --teal: #45B7A9;      /* accent1 uit de ppt */
+    --oranje: #F39200;    /* accent2 */
+    --tekst: #000000;
+    --crème: #F6F7E9;
+  }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+  #stage {
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+    transform-origin: center center; overflow: hidden;
+    font-family: "OBG Carlito", Calibri, Carlito, Roboto, "Segoe UI", sans-serif; font-weight: 700;
+    background: #fff url("assets/achtergrond.jpg") center / 100% 100% no-repeat;
+  }
+  .slide {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 150px 190px 150px;
+    box-sizing: border-box;
+  }
+  .slide.aan { opacity: 1; }
+  #stage.met-melding .slide { padding-bottom: 185px; }
+  #stage.met-melding .slide.menu { padding-bottom: 170px; padding-top: 50px; }
+
+  /* ---- activiteit ---- */
+  .titel { color: var(--teal); font-size: 90px; line-height: 1.05; margin: 0; }
+  .datum { color: var(--oranje); font-size: 72px; line-height: 1.1; margin: 22px 0 0; }
+  .plaatje { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; margin: 26px 0; }
+  .plaatje img { display: block; border-radius: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .tekstblok { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; margin: 10px 0;
+               font-size: 48px; line-height: 1.2; font-weight: 400; color: var(--tekst); max-width: 1350px; }
+  .tekstblok .vet { font-weight: 700; }
+  .tijd { color: var(--tekst); font-size: 72px; line-height: 1.1; margin: 0; }
+  .extra { color: var(--tekst); font-size: 46px; line-height: 1.15; margin: 6px 0 0; }
+
+  /* ---- menu ---- */
+  .slide.menu { background: var(--crème); flex-direction: row; align-items: center; justify-content: center; gap: 90px;
+                text-align: left; padding: 90px 120px; }
+  .menu img { height: 640px; width: auto; flex: none; mix-blend-mode: multiply; }
+  .menu .kolom { display: flex; flex-direction: column; gap: 22px; font-weight: 400; font-size: 42px; line-height: 1.2; color: #222; }
+  .menu .gerecht { display: flex; flex-direction: column; gap: 2px; }
+  .menu .gerecht b { font-size: 46px; }
+  .menu .gerecht i { font-size: 36px; }
+  .menu .res { font-weight: 700; font-style: italic; }
+  .menu .ontbijt { color: var(--oranje); font-weight: 700; }
+
+  /* ---- melding (bijv. Brasserie gesloten) ---- */
+  #melding { position: absolute; left: 190px; right: 190px; bottom: 34px; background: var(--oranje); color: #fff;
+             border-radius: 44px; padding: 14px 40px; font-size: 38px; line-height: 1.15; text-align: center; display: none; z-index: 5; }
+  #debug { position: absolute; left: 12px; bottom: 6px; font: 400 18px/1 sans-serif; color: #888; z-index: 9; display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="laag"></div>
+  <div id="melding"></div>
+  <div id="debug"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var Q = new URLSearchParams(location.search);
+  var SEC = Number(Q.get("sec")) || 10;      // seconden per slide (zoals advTm=10000 in de ppt)
+  var DAGEN = Number(Q.get("dagen")) || 7;   // vandaag + 6 dagen = een week
+  var STAP_MENU = Q.get("menu") !== "0";     // ?menu=0 verbergt de Brasserie-slide
+
+  var DAGNAMEN = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
+  var MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+
+  var stage = document.getElementById("stage");
+  var laag = document.getElementById("laag");
+  var meldingEl = document.getElementById("melding");
+  var debugEl = document.getElementById("debug");
+  if (Q.get("debug")) debugEl.style.display = "block";
+
+  var data = null, config = { activiteiten: [], meldingen: { zoek: [] }, verbergen: { zoek: [] } }, menu = null;
+  var slides = [], idx = 0, actief = null;
+
+  /* ---------- schaal 1920x1080 naar het scherm ---------- */
+  function schaal() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
+  }
+  window.addEventListener("resize", schaal); schaal();
+
+  /* ---------- 'nu' altijd in Nederlandse tijd, ook als de tv-box een andere tijdzone heeft ---------- */
+  function nu() {
+    try {
+      var f = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit",
+                                                 hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+      var o = {}; f.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      return { datum: o.year + "-" + o.month + "-" + o.day, min: Number(o.hour) * 60 + Number(o.minute) };
+    } catch (e) {
+      var d = new Date(), p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+      return { datum: d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()), min: d.getHours() * 60 + d.getMinutes() };
+    }
+  }
+  function plusDagen(datum, n) {
+    var p = datum.split("-").map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function datumTekst(datum) {
+    var p = datum.split("-").map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return DAGNAMEN[d.getUTCDay()] + " " + p[2] + " " + MAANDEN[p[1] - 1];
+  }
+  function minuten(hhmm) { var p = hhmm.split(":"); return Number(p[0]) * 60 + Number(p[1]); }
+
+  /* ---------- helpers ---------- */
+  function el(tag, cls, tekst) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (tekst != null) e.textContent = tekst;
+    return e;
+  }
+  function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9à-ÿ ]+/g, " ").replace(/\s+/g, " ").trim(); }
+  function bevat(titel, lijst) {
+    var t = norm(titel);
+    return (lijst || []).some(function (w) { return t.indexOf(norm(w)) !== -1; });
+  }
+  function configVoor(titel) {
+    for (var i = 0; i < config.activiteiten.length; i++) {
+      if (bevat(titel, config.activiteiten[i].zoek)) return config.activiteiten[i];
+    }
+    return {};
+  }
+
+  /* ---------- slides samenstellen (draait elke ronde opnieuw, dus altijd actueel) ---------- */
+  function bouw() {
+    var n = nu(), tot = plusDagen(n.datum, DAGEN - 1);
+    var lijst = (data ? data.activiteiten : []).filter(function (a) {
+      if (a.datum < n.datum || a.datum > tot) return false;
+      if (bevat(a.titel, config.verbergen.zoek)) return false;
+      if (a.datum === n.datum && !a.heledag && a.tot && minuten(a.tot) > minuten(a.van) && minuten(a.tot) <= n.min) return false; // al afgelopen
+      return true;
+    });
+
+    var meldingen = [], items = [];
+    lijst.forEach(function (a) {
+      if (bevat(a.titel, config.meldingen.zoek)) { if (a.datum === n.datum) meldingen.push(a); }
+      else items.push(a);
+    });
+    toonMelding(meldingen);
+
+    var res = [];
+    if (menu && STAP_MENU) res.push({ type: "menu" });
+    items.forEach(function (a) { res.push({ type: "activiteit", a: a }); });
+    if (!items.length) res.push({ type: "leeg" });
+    return res;
+  }
+
+  function toonMelding(m) {
+    stage.classList.toggle("met-melding", m.length > 0);
+    if (!m.length) { meldingEl.style.display = "none"; return; }
+    meldingEl.textContent = "Vandaag: " + m.map(function (a) {
+      return a.titel + (a.tekst && a.tekst.length <= 100 ? " – " + a.tekst : "");
+    }).join("  •  ");
+    meldingEl.style.display = "block";
+  }
+
+  /* ---------- slides tekenen ---------- */
+  function pasPlaatjeAan(img, wrap) {
+    var bw = wrap.clientWidth, bh = wrap.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+    if (!nw || !bh) return;
+    var s = Math.min(bw / nw, bh / nh, 2.4);
+    img.style.width = Math.round(nw * s) + "px"; img.style.height = Math.round(nh * s) + "px";
+  }
+
+  function tekenActiviteit(a) {
+    var c = configVoor(a.titel);
+    var plaatje = c.plaatje || a.plaatje || "";
+    var locatie = c.locatie || a.locatie || "";
+    var tekst = c.tekst || (plaatje ? "" : a.tekst);
+    var s = el("div", "slide");
+
+    var t = el("h1", "titel", a.titel);
+    t.style.fontSize = a.titel.length > 36 ? "64px" : a.titel.length > 26 ? "76px" : "90px";
+    s.appendChild(t);
+    s.appendChild(el("div", "datum", datumTekst(a.datum)));
+
+    var wrap;
+    if (plaatje) {
+      wrap = el("div", "plaatje");
+      var img = new Image();
+      img.alt = "";
+      img.onload = function () { pasPlaatjeAan(img, wrap); };
+      img.onerror = function () { wrap.style.visibility = "hidden"; };
+      img.src = plaatje;
+      wrap.appendChild(img);
+    } else {
+      wrap = el("div", "tekstblok");
+      (tekst || "").split("\n").forEach(function (regel, i) { if (regel.trim()) wrap.appendChild(el("div", i === 0 ? "vet" : "", regel.trim())); });
+    }
+    s.appendChild(wrap);
+
+    var tijd = a.heledag || !a.van ? "De hele dag" : a.van + " – " + a.tot + " uur";
+    s.appendChild(el("div", "tijd", tijd + (locatie ? " in " + locatie : "")));
+    (c.extra || []).forEach(function (r) { s.appendChild(el("div", "extra", r)); });
+    return { node: s, wrap: wrap, img: img };
+  }
+
+  function tekenMenu() {
+    var s = el("div", "slide menu");
+    var logo = new Image(); logo.alt = ""; logo.src = "assets/brasserie-logo.png";
+    s.appendChild(logo);
+    var k = el("div", "kolom");
+    (menu.intro || []).forEach(function (r) { k.appendChild(el("div", "", r)); });
+    (menu.menu || []).forEach(function (g) {
+      var d = el("div", "gerecht");
+      d.appendChild(el("b", "", g.naam + "   " + g.prijs));
+      if (g.toelichting) d.appendChild(el("i", "", g.toelichting));
+      k.appendChild(d);
+    });
+    if (menu.reserveren) k.appendChild(el("div", "res", menu.reserveren));
+    if (menu.ontbijt) k.appendChild(el("div", "ontbijt", menu.ontbijt));
+    s.appendChild(k);
+    return { node: s };
+  }
+
+  function tekenLeeg() {
+    var s = el("div", "slide");
+    s.style.justifyContent = "center";
+    s.appendChild(el("div", "titel", "Welkom bij OBG"));
+    s.appendChild(el("div", "datum", "Er zijn de komende dagen geen activiteiten gepland"));
+    return { node: s };
+  }
+
+  function toon(slide) {
+    var r = slide.type === "menu" ? tekenMenu() : slide.type === "leeg" ? tekenLeeg() : tekenActiviteit(slide.a);
+    laag.appendChild(r.node);
+    if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap);
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      r.node.classList.add("aan");
+      if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap);
+      if (actief) { var oud = actief; oud.classList.remove("aan"); setTimeout(function () { if (oud.parentNode) oud.parentNode.removeChild(oud); }, 1500); }
+      actief = r.node;
+    }); });
+  }
+
+  function volgende() {
+    if (idx >= slides.length) { slides = bouw(); idx = 0; }
+    toon(slides[idx++]);
+    if (debugEl.style.display === "block") {
+      debugEl.textContent = "bijgewerkt: " + (data ? data.bijgewerkt : "—") + " | slide " + idx + "/" + slides.length;
+    }
+  }
+
+  /* ---------- data laden ---------- */
+  function haal(url) {
+    return fetch(url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
+  }
+  function laad() {
+    return Promise.all([
+      haal("data.json").then(function (d) { data = d; }).catch(function (e) { console.warn(e); }),
+      haal("config/activiteiten.json").then(function (d) { config = d; config.meldingen = d.meldingen || { zoek: [] }; config.verbergen = d.verbergen || { zoek: [] }; }).catch(function (e) { console.warn(e); }),
+      haal("config/menu.json").then(function (d) { menu = d; }).catch(function (e) { console.warn(e); })
+    ]);
+  }
+
+  var startDatum = nu().datum;
+  laad().then(function () {
+    volgende();
+    setInterval(volgende, SEC * 1000);
+    setInterval(function () { laad(); }, 20 * 60 * 1000);                   // nieuwe data elke 20 minuten
+    setInterval(function () { if (nu().datum !== startDatum) location.reload(); }, 60 * 1000); // nieuwe dag: schoon beginnen
+  });
+})();
+</script>
+</body>
+</html>

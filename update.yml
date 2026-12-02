@@ -1,0 +1,37 @@
+name: Activiteitenscherm bijwerken
+
+on:
+  schedule:
+    - cron: "30 1,5,11 * * *"   # 3x per dag (UTC); de eerste run ligt na middernacht NL-tijd
+  workflow_dispatch:             # handmatig starten via het tabblad Actions
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  bouwen-en-publiceren:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kalender ophalen
+        run: python scripts/build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
