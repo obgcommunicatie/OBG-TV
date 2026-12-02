@@ -13,9 +13,9 @@ Oude activiteiten verdwijnen vanzelf: de pagina filtert zelf op datum en tijd.
 ## Workflow handmatig starten: tabblad Actions → links Activiteitenscherm bijwerken → Run workflow → Run workflow.
 
 
-## Later iets aanpassen
+# Later iets aanpassen
 
-# Een plaatje of activiteit toevoegen:
+## Een plaatje of activiteit toevoegen:
 
 Ga in GitHub naar public/assets/img → Add file → Upload files → sleep je plaatje erin → Commit changes.
 Ga naar public/config/activiteiten.json en klik op het potloodje (Edit this file).
@@ -23,7 +23,7 @@ Voeg een regel toe, kopieer de vorm van de regels erboven:
 { "zoek": ["woord uit de titel"], "plaatje": "assets/img/naam.jpg", "locatie": "de Brasserie" },
 Klik op Commit changes. Na ongeveer 1 minuut is het live, en de tv pakt het binnen 20 minuten zelf op.
 
-# Brasserie-tekst of prijzen aanpassen: zelfde werkwijze met public/config/menu.json.
+## Brasserie-tekst of prijzen aanpassen: zelfde werkwijze met public/config/menu.json.
 
 Let op de komma's en aanhalingstekens. Eén fout daarin kan het bestand onleesbaar maken. Staat er een rode melding of verdwijnt de slideshow, ga dan terug naar de vorige versie via het tabblad History van dat bestand.
 
