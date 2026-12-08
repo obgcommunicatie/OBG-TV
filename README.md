@@ -7,8 +7,9 @@ Oude activiteiten verdwijnen vanzelf: de pagina filtert zelf op datum en tijd.
 ## Hoe het werkt
 1. `scripts/build.py` haalt de kalender op (via de API van de kalender-plug-in, anders via de iCal-feed) en schrijft `public/data.json`.
 2. `public/index.html` leest `data.json`, zoekt per activiteit het bijbehorende plaatje + locatie in `public/config/activiteiten.json` en toont de slides (10 sec per slide, vloeiende overgang).
-3. GitHub Actions draait dit 3x per dag en publiceert `public/` via GitHub Pages.
-4. De tv-box opent de Pages-link in een kiosk-browser.
+3. Het nieuwsbericht "Weekmenu Brasserie ..." op https://obg.nu/nieuws/ wordt automatisch gezocht. De datums uit de titel bepalen in welke week het menu getoond wordt, de eerste afbeelding in het bericht wordt gedownload en als tweede slide getoond (20 sec). In het weekend verschijnt alvast het menu van de komende maandag; een verlopen menu wordt nooit getoond.
+4. GitHub Actions draait dit 3x per dag en publiceert `public/` via GitHub Pages.
+5. De tv-box opent de Pages-link in een kiosk-browser.
 
 ## Workflow handmatig starten: tabblad Actions → links Activiteitenscherm bijwerken → Run workflow → Run workflow.
 
