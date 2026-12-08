@@ -11,7 +11,7 @@
     --teal: #45B7A9;      /* accent1 uit de ppt */
     --oranje: #F39200;    /* accent2 */
     --tekst: #000000;
-    --crème: #F6F7E9;
+    --crème: #F5F5E8;
   }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
   #stage {
@@ -28,6 +28,8 @@
   }
   .slide.aan { opacity: 1; }
   #stage.met-melding .slide { padding-bottom: 185px; }
+  .slide.weekmenu { background: var(--crème); padding-top: 70px; padding-bottom: 60px; }
+  #stage.met-melding .slide.weekmenu { padding-bottom: 185px; }
   #stage.met-melding .slide.menu { padding-bottom: 170px; padding-top: 50px; }
 
   /* ---- activiteit ---- */
@@ -44,7 +46,7 @@
   /* ---- menu ---- */
   .slide.menu { background: var(--crème); flex-direction: row; align-items: center; justify-content: center; gap: 90px;
                 text-align: left; padding: 90px 120px; }
-  .menu img { height: 640px; width: auto; flex: none; mix-blend-mode: multiply; }
+  .menu img { height: 640px; width: auto; flex: none; }
   .menu .kolom { display: flex; flex-direction: column; gap: 22px; font-weight: 400; font-size: 42px; line-height: 1.2; color: #222; }
   .menu .gerecht { display: flex; flex-direction: column; gap: 2px; }
   .menu .gerecht b { font-size: 46px; }
@@ -72,6 +74,8 @@
   var SEC = Number(Q.get("sec")) || 10;      // seconden per slide (zoals advTm=10000 in de ppt)
   var DAGEN = Number(Q.get("dagen")) || 7;   // vandaag + 6 dagen = een week
   var STAP_MENU = Q.get("menu") !== "0";     // ?menu=0 verbergt de Brasserie-slide
+  var STAP_WEEK = Q.get("weekmenu") !== "0"; // ?weekmenu=0 verbergt het weekmenu
+  var WEEKSEC = Number(Q.get("weeksec")) || 20; // het weekmenu staat langer in beeld: er valt meer te lezen
 
   var DAGNAMEN = ["zondag","maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag"];
   var MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
@@ -152,9 +156,20 @@
 
     var res = [];
     if (menu && STAP_MENU) res.push({ type: "menu" });
+    var wm = STAP_WEEK ? kiesWeekmenu(n.datum) : null;
+    if (wm) res.push({ type: "weekmenu", m: wm });
     items.forEach(function (a) { res.push({ type: "activiteit", a: a }); });
     if (!items.length) res.push({ type: "leeg" });
     return res;
+  }
+
+  // Menu van deze week; in het weekend (geen menu) alvast dat van maandag. Een verlopen menu wordt nooit getoond.
+  function kiesWeekmenu(vandaag) {
+    var l = (data && data.weekmenu) || [];
+    var huidig = l.filter(function (m) { return m.van <= vandaag && vandaag <= m.tot; })[0];
+    if (huidig) return huidig;
+    return l.filter(function (m) { return m.van > vandaag && m.van <= plusDagen(vandaag, 3); })
+            .sort(function (a, b) { return a.van < b.van ? -1 : 1; })[0] || null;
   }
 
   function toonMelding(m) {
@@ -167,10 +182,10 @@
   }
 
   /* ---------- slides tekenen ---------- */
-  function pasPlaatjeAan(img, wrap) {
+  function pasPlaatjeAan(img, wrap, cap) {
     var bw = wrap.clientWidth, bh = wrap.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
     if (!nw || !bh) return;
-    var s = Math.min(bw / nw, bh / nh, 2.4);
+    var s = Math.min(bw / nw, bh / nh, cap || 2.4);
     img.style.width = Math.round(nw * s) + "px"; img.style.height = Math.round(nh * s) + "px";
   }
 
@@ -225,6 +240,21 @@
     return { node: s };
   }
 
+  function tekenWeekmenu(m) {
+    var s = el("div", "slide weekmenu");
+    s.appendChild(el("h1", "titel", "Weekmenu Brasserie"));
+    s.appendChild(el("div", "datum", datumTekst(m.van) + " t/m " + datumTekst(m.tot)));
+    var wrap = el("div", "plaatje");
+    var img = new Image();
+    img.alt = "Weekmenu";
+    img.onload = function () { pasPlaatjeAan(img, wrap, 4); };
+    img.onerror = function () { wrap.style.visibility = "hidden"; };
+    img.src = m.afbeelding;
+    wrap.appendChild(img);
+    s.appendChild(wrap);
+    return { node: s, wrap: wrap, img: img, cap: 4 };
+  }
+
   function tekenLeeg() {
     var s = el("div", "slide");
     s.style.justifyContent = "center";
@@ -234,12 +264,13 @@
   }
 
   function toon(slide) {
-    var r = slide.type === "menu" ? tekenMenu() : slide.type === "leeg" ? tekenLeeg() : tekenActiviteit(slide.a);
+    var r = slide.type === "menu" ? tekenMenu() : slide.type === "weekmenu" ? tekenWeekmenu(slide.m) :
+            slide.type === "leeg" ? tekenLeeg() : tekenActiviteit(slide.a);
     laag.appendChild(r.node);
-    if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap);
+    if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap, r.cap);
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       r.node.classList.add("aan");
-      if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap);
+      if (r.wrap && r.img && r.img.complete) pasPlaatjeAan(r.img, r.wrap, r.cap);
       if (actief) { var oud = actief; oud.classList.remove("aan"); setTimeout(function () { if (oud.parentNode) oud.parentNode.removeChild(oud); }, 1500); }
       actief = r.node;
     }); });
@@ -247,11 +278,14 @@
 
   function volgende() {
     if (idx >= slides.length) { slides = bouw(); idx = 0; }
-    toon(slides[idx++]);
+    var sl = slides[idx++];
+    toon(sl);
     if (debugEl.style.display === "block") {
       debugEl.textContent = "bijgewerkt: " + (data ? data.bijgewerkt : "—") + " | slide " + idx + "/" + slides.length;
     }
+    return (sl.type === "weekmenu" ? WEEKSEC : SEC) * 1000;
   }
+
 
   /* ---------- data laden ---------- */
   function haal(url) {
@@ -268,8 +302,7 @@
 
   var startDatum = nu().datum;
   laad().then(function () {
-    volgende();
-    setInterval(volgende, SEC * 1000);
+    (function lus() { setTimeout(lus, volgende()); })();
     setInterval(function () { laad(); }, 20 * 60 * 1000);                   // nieuwe data elke 20 minuten
     setInterval(function () { if (nu().datum !== startDatum) location.reload(); }, 60 * 1000); // nieuwe dag: schoon beginnen
   });
