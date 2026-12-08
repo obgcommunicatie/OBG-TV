@@ -82,6 +82,16 @@
     },
     {
       "zoek": [
+        "seniorencollege"
+      ],
+      "plaatje": "assets/img/seniorencollege.jpg",
+      "locatie": "de Nicolaaskapel",
+      "extra": [
+        "Entree: € 5,00 incl. koffie/thee, met OBG-voordeelpas € 3,00"
+      ]
+    },
+    {
+      "zoek": [
         "handwerken"
       ],
       "plaatje": "assets/img/handwerken.jpg",
@@ -130,7 +140,7 @@
     }
   ],
   "meldingen": {
-    "_uitleg": "Kalender-items waarvan de titel een van deze woorden bevat, worden geen losse slide maar een oranje balk bovenin op de dag zelf (bijv. 'Brasserie de hele dag gesloten').",
+    "_uitleg": "Kalender-items waarvan de titel een van deze woorden bevat, worden geen gewone activiteit maar een 'Let op'-slide (bijv. 'Brasserie de hele dag gesloten'). Ze staan in de ronde op dezelfde plek als in de kalender: op hun eigen dag, gesorteerd op begintijd.",
     "zoek": [
       "gesloten",
       "brasserie open tot"
