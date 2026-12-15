@@ -132,13 +132,7 @@
         "Inschrijven bij Informatiepunt"
       ]
     },
-    {
-      "zoek": [
-        "biljarten"
-      ],
-      "tekst": "Komt u ook een potje mee biljarten?\nElke woensdag staat ervaren biljarter, Cas, voor u klaar om zijn kennis en vaardigheden te delen.\nMeld u nu aan bij het Informatiepunt of kom een keertje langs!"
-    },    
-    {
+        {
       "zoek": [
         "Kerstviering"
       ],
@@ -159,6 +153,12 @@
       "plaatje": "assets/img/kerstbrunch.jpg",
       "locatie": "de Brasserie"
     },
+    {
+      "zoek": [
+        "biljarten"
+      ],
+      "tekst": "Komt u ook een potje mee biljarten?\nElke woensdag staat ervaren biljarter, Cas, voor u klaar om zijn kennis en vaardigheden te delen.\nMeld u nu aan bij het Informatiepunt of kom een keertje langs!"
+    },    
   ],
   "meldingen": {
     "_uitleg": "Kalender-items waarvan de titel een van deze woorden bevat, worden geen gewone activiteit maar een 'Let op'-slide (bijv. 'Brasserie de hele dag gesloten'). Ze staan in de ronde op dezelfde plek als in de kalender: op hun eigen dag, gesorteerd op begintijd.",
