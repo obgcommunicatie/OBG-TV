@@ -18,11 +18,11 @@ Oude activiteiten verdwijnen vanzelf: de pagina filtert zelf op datum en tijd.
 
 ## Een plaatje of activiteit toevoegen:
 
-Ga in GitHub naar public/assets/img → Add file → Upload files → sleep je plaatje erin → Commit changes.
-Ga naar public/config/activiteiten.json en klik op het potloodje (Edit this file).
-Voeg een regel toe, kopieer de vorm van de regels erboven:
-{ "zoek": ["woord uit de titel"], "plaatje": "assets/img/naam.jpg", "locatie": "de Brasserie" },
-Klik op Commit changes. Na ongeveer 1 minuut is het live, en de tv pakt het binnen 20 minuten zelf op.
+1. Ga in GitHub naar public/assets/img → Add file → Upload files → sleep je plaatje erin → Commit changes.
+2. Ga naar public/config/activiteiten.json en klik op het potloodje (Edit this file).
+  Voeg een regel toe, kopieer de vorm van de regels erboven:
+  { "zoek": ["woord uit de titel"], "plaatje": "assets/img/naam.jpg", "locatie": "de Brasserie" },
+  Klik op Commit changes. Na ongeveer 1 minuut is het live, en de tv pakt het binnen 20 minuten zelf op.
 
 ## Brasserie-tekst of prijzen aanpassen: zelfde werkwijze met public/config/menu.json.
 
