@@ -137,19 +137,22 @@
         "biljarten"
       ],
       "tekst": "Komt u ook een potje mee biljarten?\nElke woensdag staat ervaren biljarter, Cas, voor u klaar om zijn kennis en vaardigheden te delen.\nMeld u nu aan bij het Informatiepunt of kom een keertje langs!"
-    }    {
+    },    
+    {
       "zoek": [
         "Kerstviering"
       ],
       "plaatje": "assets/img/kerstviering.jpg",
       "locatie": "de Brasserie"
-    },    {
+    },
+    {
       "zoek": [
         "kerstdiner"
       ],
       "plaatje": "assets/img/kerstdiner.jpg",
       "locatie": "de Brasserie"
-    },    {
+    },
+    {
       "zoek": [
         "kerstbrunch"
       ],
