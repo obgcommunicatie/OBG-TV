@@ -30,7 +30,17 @@ Let op de komma's en aanhalingstekens. Eén fout daarin kan het bestand onleesba
 
 ## Op de Google TV-box
 - Installeer **Fully Kiosk Browser** (Play Store), stel de Pages-link in als start-URL, zet "Start on boot" en "Keep screen on" aan.
+  Dit werkt helaas niet, dus een normale browser is nu geïnstalleerd.
 - Alternatief zonder app: Chromecast vanuit een Chrome-tabblad op een pc die de hele dag aan staat (minder betrouwbaar).
+## TV Brasserie instellen op de weekactiviteiten
+1.	Met de zwarte afstandsbediening: zet de tv op HDMI 3 
+2.	Met de witte afstandsbediening: selecteer de app “BrowseHere”
+3.	Selecteer “Bladwijzers” (☆)
+4.	Selecteer “OBG activiteiten”
+5.	Druk op het pijltje (←) van de witte afstandsbediening
+6.	Verander de zoom naar 40%
+7.	Druk op het pijltje (←) van de witte afstandsbediening
+
 
 ## Opties in de link
 - `?sec=15` seconden per slide (standaard 10)
